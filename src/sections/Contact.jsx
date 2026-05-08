@@ -198,7 +198,7 @@ export const Contact = () => {
               <div className="mt-8 pt-8 border-t border-white/10 text-center relative z-20">
                 <p className="text-sm text-muted-foreground mb-4">Prefer a direct conversation?</p>
                 <a
-                  href="https://cal.com/musa-qureshi-01/15min"
+                  href="https://cal.com/yash-kumar-rahadve/15min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full sm:w-auto items-center justify-center h-12 px-8 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 text-foreground font-medium transition-all group"

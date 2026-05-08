@@ -25,11 +25,11 @@ export const Editorial = () => {
             </div>
 
             <div className="container-responsive relative z-10 flex flex-col flex-grow w-full">
-                <div className="space-y-12 max-w-7xl mx-auto flex flex-col items-center w-full flex-grow">
+                <div className="space-y-12 max-w-7xl mx-auto flex flex-col items-center w-full grow">
 
                     {/* Header — back button left, title centered, same row */}
                     <div className="mb-10 w-full pt-2">
-                        <div className="relative flex flex-col md:flex-row items-center justify-center min-h-[56px] mb-6 gap-4 md:gap-0">
+                        <div className="relative flex flex-col md:flex-row items-center justify-center min-h-14 mb-6 gap-4 md:gap-0">
                             {/* Back button — pinned to left on desktop, centered on mobile */}
                             <Link to="/" className="md:absolute md:left-0 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group bg-white/5 px-4 py-2 rounded-full border border-white/5 hover:border-primary/20 shrink-0">
                                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

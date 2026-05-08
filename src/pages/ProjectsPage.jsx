@@ -12,10 +12,9 @@ import { FadeIn } from "@/components/Reveal";
 const CATEGORIES = [
     { id: "all", label: "All Projects" },
     { id: "ongoing", label: "Ongoing" },
-    { id: "agentic", label: "Agentic/GenAI" },
-    { id: "mldl", label: "ML/DL/Data" },
+    { id: "fullstack", label: "Full Stack" },
+    { id: "generativeai", label: "Generative AI" },
     { id: "others", label: "Others" },
-    { id: "resources", label: "Resources & Learnings" },
 ];
 
 const AGENTIC_CATS = ["Healthcare AI", "Agentic AI & FinTech", "GenAI & Content", "AI Tooling & Orchestration"];
@@ -27,8 +26,8 @@ const filterProjects = (projects, catId) => {
     switch (catId) {
         case "all": return projects;
         case "ongoing": return projects.filter(isOngoing);
-        case "agentic": return projects.filter(p => AGENTIC_CATS.includes(p.category));
-        case "mldl": return projects.filter(p => MLDL_CATS.includes(p.category));
+        case "fullstack": return projects.filter(p => p.category === "Full-Stack Web");
+        case "generativeai": return projects.filter(p => p.category === "Generative AI");
         case "others": return projects.filter(p => OTHERS_CATS.includes(p.category));
         default: return projects;
     }
@@ -92,7 +91,7 @@ const ProjectModal = ({ project, onClose }) => {
     }, [onClose]);
     return (
         <AnimatePresence>
-            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 pointer-events-none">
+            <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-8 pointer-events-none">
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-black/65 backdrop-blur-sm pointer-events-auto" onClick={onClose} />
                 <motion.div
                     initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -102,15 +101,15 @@ const ProjectModal = ({ project, onClose }) => {
                     <button onClick={onClose} className="absolute top-4 right-4 z-20 p-2 bg-black/50 hover:bg-black/80 rounded-full text-zinc-400 hover:text-white border border-white/10 hover:border-white/30 transition-colors">
                         <X className="w-5 h-5" />
                     </button>
-                    <div className="overflow-y-auto flex-grow">
+                    <div className="overflow-y-auto grow">
                         {project.image && (
-                            <div className="w-full h-52 lg:h-72 relative bg-zinc-900 border-b border-white/10 shrink-0">
-                                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10" />
-                                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                            <div className="w-full min-h-full lg:h-84 relative bg-zinc-900 border-b border-white/10 shrink-0">
+                                <div className="absolute inset-0 bg-linear-to-t from-zinc-950 via-transparent to-transparent z-10" />
+                                <img src={project.image} alt={project.title} className="w-full h-full object-contain" />
                             </div>
                         )}
                         {!project.image && (
-                            <div className="w-full h-28 bg-gradient-to-br from-primary/10 via-zinc-900 to-black border-b border-white/10 flex items-center px-8">
+                            <div className="w-full h-28 bg-linear-to-br from-primary/10 via-zinc-900 to-black border-b border-white/10 flex items-center px-8">
                                 {isOngoing(project) && <span className="text-[9px] font-bold tracking-widest uppercase text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-1 rounded-full">In Progress</span>}
                             </div>
                         )}
@@ -124,7 +123,7 @@ const ProjectModal = ({ project, onClose }) => {
                                     <ul className="space-y-2">
                                         {project.highlights.map((h, i) => (
                                             <li key={i} className="text-zinc-400 text-sm leading-relaxed flex gap-2">
-                                                <ChevronRight className="w-4 h-4 text-primary/60 mt-0.5 flex-shrink-0" />{h}
+                                                <ChevronRight className="w-4 h-4 text-primary/60 mt-0.5 shrink-0" />{h}
                                             </li>
                                         ))}
                                     </ul>
@@ -172,7 +171,7 @@ const ResourceCard = ({ item, idx }) => {
                     {hasLink && <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />}
                 </div>
                 <h3 className="text-sm font-bold font-heading text-foreground group-hover:text-primary transition-colors mb-2 leading-snug">{item.title}</h3>
-                <p className="text-xs text-zinc-500 leading-relaxed line-clamp-3 flex-grow mb-3">{item.description}</p>
+                <p className="text-xs text-zinc-500 leading-relaxed line-clamp-3 grow mb-3">{item.description}</p>
                 <div className="flex flex-wrap gap-1.5 mt-auto">
                     {item.tags?.map((t, i) => <span key={i} className="text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/5 text-zinc-500">{t}</span>)}
                 </div>
@@ -186,19 +185,19 @@ const ResourceCard = ({ item, idx }) => {
 const ProjectCard = ({ project, idx, onLearnMore }) => (
     <FadeIn delay={idx * 0.06}>
         <div className="group relative bg-card rounded-2xl overflow-hidden border border-white/10 hover:border-primary/40 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 flex flex-col h-full">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             {project.image ? (
-                <div className="w-full h-44 border-b border-white/10 relative overflow-hidden shrink-0">
+                <div className="w-full h-52 border-b border-white/10 relative overflow-hidden shrink-0">
                     <img src={project.image} alt={project.title} className={`w-full h-full object-cover transition-transform duration-700 ${project.image.includes('coming-soon') ? '' : 'group-hover:scale-105'}`} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-card/90 via-transparent to-transparent" />
                 </div>
             ) : (
-                <div className="w-full h-32 border-b border-white/5 shrink-0 flex items-center justify-center bg-gradient-to-br from-primary/10 via-zinc-900 to-black relative overflow-hidden">
+                <div className="w-full h-32 border-b border-white/5 shrink-0 flex items-center justify-center bg-linear-to-br from-primary/10 via-zinc-900 to-black relative overflow-hidden">
                     <span className="text-6xl opacity-[0.07] font-extrabold select-none" style={{ fontFamily: "var(--font-heading)" }}>{project.title.charAt(0)}</span>
                     {isOngoing(project) && <span className="absolute top-3 right-3 text-[9px] font-bold tracking-widest uppercase text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-1 rounded-full">Coming Soon</span>}
                 </div>
             )}
-            <div className="relative p-5 flex flex-col flex-grow z-10">
+            <div className="relative p-5 flex flex-col grow z-10">
                 <div className="mb-3">
                     <span className="inline-block px-2 py-0.5 bg-secondary/50 text-secondary-foreground text-[9px] font-bold tracking-wider uppercase rounded border border-white/5 mb-2">{project.category}</span>
                     <h3 className="text-lg font-bold font-heading group-hover:text-primary transition-colors leading-tight">{project.title}</h3>
@@ -206,9 +205,9 @@ const ProjectCard = ({ project, idx, onLearnMore }) => (
                         {project.tech.slice(0, 4).map((tag, i) => <span key={i} className="px-2 py-0.5 rounded text-[9px] font-medium text-muted-foreground border border-white/5">{tag}</span>)}
                     </div>
                 </div>
-                <p className="text-sm text-zinc-400 leading-relaxed line-clamp-2 flex-grow mb-4">{project.description || project.highlights?.[0]}</p>
+                <p className="text-sm text-zinc-400 leading-relaxed line-clamp-2 grow mb-4">{project.description || project.highlights?.[0]}</p>
                 <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-3">
-                    <button onClick={() => onLearnMore(project)} className="text-sm font-medium text-zinc-400 hover:text-primary flex items-center gap-1 transition-colors group/btn">
+                    <button onClick={() => onLearnMore(project)} className="text-sm font-medium text-zinc-400 hover:text-primary flex items-center gap-1 transition-colors group/btn cursor-pointer">
                         Learn More <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                     </button>
                     <div className="flex gap-1">
@@ -239,9 +238,9 @@ export const ProjectsPage = () => {
             <div className="flex min-h-screen pt-20 bg-background">
 
                 {/* ── Sticky sidebar ─────────────────────────────── */}
-                <aside className="hidden md:flex flex-col flex-shrink-0 border-r border-white/5 sticky top-20 self-start"
+                <aside className="hidden md:flex flex-col shrink-0 border-r border-white/5 sticky top-20 self-start"
                     style={{ width: 280, height: "calc(100vh - 80px)" }}>
-                    <div className="px-6 pt-10 pb-4 flex-shrink-0 border-b border-white/5 bg-zinc-950/20">
+                    <div className="px-6 pt-10 pb-4 shrink-0 border-b border-white/5 bg-zinc-950/20">
                         <Link to="/" className="inline-flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors group text-xs font-bold uppercase tracking-widest">
                             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                             Portfolio
@@ -255,15 +254,15 @@ export const ProjectsPage = () => {
                         <VerticalCategoryNav categories={CATEGORIES} activeId={activeId} onChange={setActiveId} />
                     </div>
 
-                    <div className="h-40 flex items-center justify-center border-t border-white/5 bg-white/[0.01]">
+                    <div className="h-40 flex items-center justify-center border-t border-white/5 bg-white/1">
                         <p className="text-zinc-500 text-sm">Select a category to filter projects</p>
                     </div>
                 </aside>
 
                 {/* ── Main content ────────────────────────────────────────────── */}
                 <main className="flex-1 min-w-0 px-8 lg:px-12 xl:px-16 py-10 pb-28 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none" />
-                    <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-highlight/5 rounded-full blur-3xl translate-y-1/4 pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-125 h-125 bg-primary/5 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none" />
+                    <div className="absolute bottom-0 left-0 w-100 h-100 bg-highlight/5 rounded-full blur-3xl translate-y-1/4 pointer-events-none" />
 
                     {/* mobile pills */}
                     <div className="flex md:hidden flex-wrap gap-2 mb-8">

@@ -49,7 +49,7 @@ const ProjectCard = ({ project, onLearnMore, index, isActive }) => {
         delay: (index % 4) * 0.1,
         ease: [0.21, 0.47, 0.32, 0.98]
       }}
-      className={`group relative shrink-0 w-[85vw] sm:w-70 md:w-[320px] lg:w-87.5 backdrop-blur-md rounded-2xl overflow-hidden border transition-all duration-700 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex flex-col snap-center hover:-translate-y-1 ${isActive ? "border-primary/50 shadow-[0_0_30px_rgba(var(--color-primary-rgb),0.2)] bg-zinc-900/80" : "border-white/10 bg-zinc-900/40"}`}
+      className={`group relative shrink-0 h-138 w-[85vw] sm:w-70 md:w-[320px] lg:w-87.5 backdrop-blur-md rounded-2xl overflow-hidden border transition-all duration-700 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex flex-col snap-center hover:-translate-y-1 ${isActive ? "border-primary/50 shadow-[0_0_30px_rgba(var(--color-primary-rgb),0.2)] bg-zinc-900/80" : "border-white/10 bg-zinc-900/40"}`}
       style={{
         WebkitBackfaceVisibility: 'hidden',
         WebkitTransform: 'translate3d(0, 0, 0)'
@@ -62,14 +62,14 @@ const ProjectCard = ({ project, onLearnMore, index, isActive }) => {
       <div className="absolute -inset-24 bg-primary/20 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none z-[-1]" />
 
       {/* Banner */}
-      <div className="w-full h-40 sm:h-44 md:h-48 overflow-hidden relative border-b border-white/10 shrink-0 bg-zinc-950">
+      <div className="w-full h-44 sm:h-44 md:h-48 overflow-hidden relative border-b border-white/10 shrink-0 bg-zinc-950">
         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-700 z-10 pointer-events-none" />
 
         {project.image ? (
           <motion.img
             src={project.image}
             alt={project.title}
-            className={`w-full h-full object-cover transform origin-center ${project.image.includes('coming-soon') ? '' : 'scale-105 group-hover:scale-110'} transition-transform duration-1000 ease-[0.21,0.47,0.32,0.98]`}
+            className={`w-full h-full object-cover transform origin-center ${project.image.includes('coming-soon') ? '' : 'scale-105 group-hover:scale-105'} transition-transform duration-1000 ease-[0.21,0.47,0.32,0.98]`}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-950 to-black">
@@ -168,7 +168,7 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="overflow-y-auto custom-scrollbar grow">
             {/* Expanded Banner */}
             {project.image && (
-              <div className="w-full h-48 sm:h-64 lg:h-80 relative bg-zinc-900 border-b border-white/10">
+              <div className="w-full h-50 sm:h-64 lg:h-80 relative bg-zinc-900 border-b border-white/10">
                 <div className="absolute inset-0 bg-linear-to-t from-zinc-950 via-transparent to-transparent z-10" />
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
               </div>
