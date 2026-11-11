@@ -38,6 +38,7 @@ serviceAccountKey.json
 # ======================
 .vscode/*
 !.vscode/extensions.json
+.antigravity
 .idea/
 .DS_Store
 *.suo

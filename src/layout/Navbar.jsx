@@ -1,153 +1,186 @@
-import { Button } from "@/components/Button";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logoImg from "../../public/logo-img.png";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#experience", label: "Experience" },
-  // { href: "/editorial", label: "Editorial" },
+  { href: "/", label: "Home", section: null },
+  { href: "/#about", label: "About", section: "about" },
+  { href: "/#projects", label: "Projects", section: "projects" },
+  { href: "/#experience", label: "Experience", section: "experience" },
 ];
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [logoError, setLogoError] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    if (location.hash) {
-      setTimeout(() => {
-        const id = location.hash.replace("#", "");
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
-    } else if (location.pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, [location]);
-
-  const handleNavClick = (href) => {
     setIsMobileMenuOpen(false);
-    if (href.startsWith("/#") && location.pathname === "/") {
-      const elementId = href.substring(2);
-      const element = document.getElementById(elementId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    } else if (href === "/" && location.pathname === "/") {
+
+    if (location.pathname !== "/") return undefined;
+
+    const sections = navLinks
+      .filter((link) => link.section)
+      .map((link) => document.getElementById(link.section))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection) setActiveSection(visibleSection.target.id);
+        else if (window.scrollY < 120) setActiveSection("home");
+      },
+      { rootMargin: "-28% 0px -58% 0px", threshold: [0.05, 0.25, 0.5] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
+    }
+
+    return () => observer.disconnect();
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  const handleNavClick = (link) => {
+    setIsMobileMenuOpen(false);
+    if (location.pathname !== "/") return;
+
+    if (link.section) {
+      document.getElementById(link.section)?.scrollIntoView({ behavior: "smooth" });
+    } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("home");
     }
   };
 
+  const handleContactClick = () => {
+    setIsMobileMenuOpen(false);
+    if (location.pathname !== "/") {
+      window.location.assign("/#contact");
+      return;
+    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const isCurrent = (link) => {
+    if (location.pathname !== "/") return false;
+    return link.section ? activeSection === link.section : activeSection === "home";
+  };
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 transition-all duration-500 ${isScrolled || isMobileMenuOpen ? "bg-background/80 backdrop-blur-md border-b border-white/5 py-4" : "bg-transparent py-6"
-        }  z-50`}
-    >
-      <nav className="container-responsive flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+      <nav
+        aria-label="Primary navigation"
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-[1.35rem] border px-4 py-3 transition-all duration-500 sm:px-6 ${
+          isScrolled || isMobileMenuOpen
+            ? "border-white/10 bg-[#101518]/90 shadow-[0_16px_45px_rgba(0,0,0,0.3)] backdrop-blur-xl"
+            : "border-white/8 bg-[#101518]/65 backdrop-blur-md"
+        }`}
+      >
         <Link
           to="/"
-          className="text-3xl font-bold tracking-tighter hover:text-primary transition-colors font-heading flex flex-row items-center gap-1"
+          onClick={() => handleNavClick(navLinks[0])}
+          className="font-heading text-xl font-bold tracking-[-0.07em] text-foreground transition-colors hover:text-primary sm:text-2xl"
+          aria-label="Yash Kumar home"
         >
-          {!logoError ? (
-            <img
-              src="/logo.png"
-              alt="Logo"
-              className="h-12 w-auto object-contain"
-              onError={() => setLogoError(true)}
-            />
-          ) : (
-            <>
-              Yash<span className="text-primary text-4xl">.</span>
-            </>
-          )}
+          Yash<span className="text-primary">.</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, index) => (
+        <div className="hidden items-center gap-1 rounded-full border border-white/5 bg-black/10 p-1 md:flex">
+          {navLinks.map((link) => (
             <Link
-              key={index}
+              key={link.label}
               to={link.href}
-              onClick={() => handleNavClick(link.href)}
-              className={`text-base lg:text-lg font-medium transition-colors hover:text-primary ${(link.href === "/" && location.pathname === "/" && !location.hash) ||
-                (link.href.startsWith("/#") && location.pathname === "/" && location.hash === link.href.substring(1)) ||
-                (link.href !== "/" && !link.href.startsWith("/#") && location.pathname === link.href)
-                ? "text-primary"
-                : "text-muted-foreground"
-                }`}
+              onClick={() => handleNavClick(link)}
+              aria-current={isCurrent(link) ? "page" : undefined}
+              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 lg:px-5 ${
+                isCurrent(link) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {link.label}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-4 -bottom-px h-px origin-left bg-primary transition-transform duration-300 lg:inset-x-5 ${
+                  isCurrent(link) ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
             </Link>
           ))}
         </div>
 
-        {/* CTA Button */}
         <div className="hidden md:block">
-          <Button size="sm" className="rounded-full" onClick={() => {
-            if (location.pathname !== '/') {
-              window.location.href = '/#contact';
-            } else {
-              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-            }
-          }}>
-            Contact Me
-          </Button>
+          <button
+            type="button"
+            onClick={handleContactClick}
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_10px_26px_rgba(32,178,166,0.22)]"
+          >
+            Let&apos;s talk
+            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-foreground cursor-pointer hover:bg-surface rounded-full transition-colors"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          type="button"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/5 text-foreground transition-colors hover:border-primary/50 hover:text-primary md:hidden"
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
+          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileMenuOpen}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full h-[calc(100vh-70px)] bg-background border-b border-white/5 animate-fade-in shadow-2xl overflow-y-auto pb-8">
-          <div className="container mx-auto px-6 py-8 flex flex-col gap-6">
-            {navLinks.map((link, index) => (
+      <div
+        className={`mx-auto max-w-6xl overflow-hidden transition-all duration-300 md:hidden ${
+          isMobileMenuOpen ? "mt-2 max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="rounded-[1.35rem] border border-white/10 bg-[#101518]/95 p-3 shadow-2xl backdrop-blur-xl">
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link) => (
               <Link
-                key={index}
+                key={link.label}
                 to={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors"
+                onClick={() => handleNavClick(link)}
+                className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                  isCurrent(link) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                }`}
               >
                 {link.label}
               </Link>
             ))}
-
-            <Button onClick={() => {
-              setIsMobileMenuOpen(false);
-              if (location.pathname !== '/') {
-                window.location.href = '/#contact';
-              } else {
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }
-            }} className="w-full mt-4">
-              Contact Me
-            </Button>
           </div>
+          <button
+            type="button"
+            onClick={handleContactClick}
+            className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Let&apos;s talk <ArrowUpRight size={16} />
+          </button>
         </div>
-      )}
+      </div>
     </header>
   );
 };
