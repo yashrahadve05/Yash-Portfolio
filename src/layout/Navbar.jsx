@@ -93,36 +93,36 @@ export const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-[1.35rem] border px-4 py-3 transition-all duration-500 sm:px-6 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-0.5 md:py-2 transition-all duration-500 sm:px-6 ${
           isScrolled || isMobileMenuOpen
-            ? "border-white/10 bg-[#101518]/90 shadow-[0_16px_45px_rgba(0,0,0,0.3)] backdrop-blur-xl"
+            ? "border-white/10 bg-[#101518]/90 shadow-sm shadow-black/20 backdrop-blur-xl"
             : "border-white/8 bg-[#101518]/65 backdrop-blur-md"
         }`}
       >
         <Link
           to="/"
           onClick={() => handleNavClick(navLinks[0])}
-          className="font-heading text-xl font-bold tracking-[-0.07em] text-foreground transition-colors hover:text-primary sm:text-2xl"
+          className="inline-flex min-h-11 items-center font-heading text-xl leading-none md:min-h-8 font-bold tracking-[-0.07em] text-foreground transition-colors hover:text-primary"
           aria-label="Yash Kumar home"
         >
           Yash<span className="text-primary">.</span>
         </Link>
 
-        <div className="hidden items-center gap-1 rounded-full border border-white/5 bg-black/10 p-1 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
               onClick={() => handleNavClick(link)}
               aria-current={isCurrent(link) ? "page" : undefined}
-              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 lg:px-5 ${
+              className={`relative inline-flex min-h-8 items-center rounded-md px-3 py-1 text-sm font-medium transition-colors duration-300 ${
                 isCurrent(link) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {link.label}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-4 -bottom-px h-px origin-left bg-primary transition-transform duration-300 lg:inset-x-5 ${
+                className={`absolute inset-x-3 bottom-0.5 h-px origin-left bg-primary transition-transform duration-300 ${
                   isCurrent(link) ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -130,41 +130,44 @@ export const Navbar = () => {
           ))}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex">
           <button
             type="button"
             onClick={handleContactClick}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_10px_26px_rgba(32,178,166,0.22)]"
+            className="group inline-flex cursor-pointer items-center min-h-8 gap-1.5 rounded-md bg-foreground px-3 py-1 text-sm font-semibold text-background transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
           >
             Let&apos;s talk
-            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/8 bg-white/5 text-foreground transition-colors hover:border-primary/50 hover:text-primary md:hidden"
+          className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-foreground transition-colors hover:border-primary/50 hover:text-primary md:hidden"
           onClick={() => setIsMobileMenuOpen((open) => !open)}
           aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-controls="mobile-navigation"
           aria-expanded={isMobileMenuOpen}
         >
-          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
 
       <div
+        id="mobile-navigation"
+        inert={isMobileMenuOpen ? undefined : ""}
         className={`mx-auto max-w-6xl overflow-hidden transition-all duration-300 md:hidden ${
           isMobileMenuOpen ? "mt-2 max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="rounded-[1.35rem] border border-white/10 bg-[#101518]/95 p-3 shadow-2xl backdrop-blur-xl">
+        <div className="rounded-2xl border border-white/10 bg-[#101518]/95 p-3 shadow-sm shadow-black/20 backdrop-blur-xl">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.href}
                 onClick={() => handleNavClick(link)}
-                className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isCurrent(link) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                 }`}
               >
@@ -175,7 +178,7 @@ export const Navbar = () => {
           <button
             type="button"
             onClick={handleContactClick}
-            className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-foreground px-3 py-2 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             Let&apos;s talk <ArrowUpRight size={16} />
           </button>

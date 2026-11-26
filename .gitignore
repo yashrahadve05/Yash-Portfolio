@@ -15,6 +15,11 @@ lerna-debug.log*
 node_modules/
 dist/
 dist-ssr/
+build/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
 *.local
 
 # ======================
@@ -46,3 +51,33 @@ serviceAccountKey.json
 *.njsproj
 *.sln
 *.sw?
+Thumbs.db
+Desktop.ini
+
+# ======================
+# Local AI tools, skills & audit artifacts
+# ======================
+/.agent/
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+/.gemini/
+/.impeccable/
+/.opencode/
+/.pi/
+/PROJECT_CONTEXT.md
+
+# ======================
+# Local resume-extraction scripts & output
+# Keep public/assets/Yash_Kumar.Resume.pdf versioned.
+# ======================
+/parse_pdf.cjs
+/parse_pdf.js
+/pdf_script.cjs
+/pdf_script.py
+/read_pdf.cjs
+/parsed_cv.txt
+/resume_text.txt
+__pycache__/
+*.py[cod]

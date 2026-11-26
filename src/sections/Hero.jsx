@@ -61,7 +61,7 @@ const Typewriter = () => {
   }, [isDeleting, phraseIndex, text]);
 
   return (
-    <p className="mb-4 flex min-h-6 min-w-[25ch] items-center font-mono text-sm font-medium tracking-[0.08em] text-primary sm:text-base">
+    <p className="mb-4 flex min-h-6 justify-center items-center font-mono text-sm font-medium tracking-[0.08em] text-primary sm:text-base">
       <span className="mr-2 text-primary/55">&gt;</span>{text}
       <span aria-hidden="true" className="ml-1 inline-block h-[1.15em] w-0.5 animate-pulse bg-primary" />
     </p>
@@ -72,32 +72,32 @@ export const Hero = () => {
   const { personalInfo } = portfolioData;
 
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-white/5 pt-24 sm:pt-28">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-white/5 px-4 pt-24 pb-16 sm:px-6 lg:pb-20">
       <div className="absolute inset-0 -z-20 bg-[#0b1013]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_38%,rgba(32,178,166,0.14),transparent_25%),radial-gradient(circle_at_18%_78%,rgba(32,178,166,0.08),transparent_23%)]" />
       <div className="absolute inset-0 -z-10 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:44px_44px]" />
 
-      <div className="container-responsive w-full py-10 sm:py-12">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid items-center justify-items-center gap-12 lg:grid-cols-2 lg:gap-[clamp(2rem,4vw,4rem)]">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-xl"
+            className="flex w-full min-w-0 max-w-xl flex-col items-center text-center lg:items-start lg:text-left"
           >
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-primary uppercase">
               <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_#20b2a6]" />
               Yash Kumar / Available for new projects
             </div>
             <Typewriter />
-            <h1 className="max-w-xl text-4xl leading-[1.05] tracking-[-0.06em] sm:text-5xl lg:text-[53px] xl:text-[65px]">
-              I build intelligent web products that <span className="text-primary">work.</span>
+            <h1 className="max-w-xl text-balance text-4xl leading-[1.05] tracking-[-0.06em] sm:text-5xl lg:text-[clamp(3rem,4.5vw,4rem)]">
+              Building Production grade softwares to <span className="text-primary">scale.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-foreground/65 sm:text-[18px]">
               I design and ship AI-powered SaaS, scalable web applications, and reliable APIs from first idea to a product people can use.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(32,178,166,0.24)]">
                 View selected work <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
@@ -106,7 +106,7 @@ export const Hero = () => {
               </a>
             </div>
 
-            <div className="mt-8 flex items-center gap-2">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
               {[
                 { label: "GitHub", href: personalInfo.socials.github, icon: Github },
                 { label: "LinkedIn", href: personalInfo.socials.linkedin, icon: Linkedin },
@@ -125,7 +125,7 @@ export const Hero = () => {
             initial={{ opacity: 0, scale: 0.96, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[453px] lg:mx-0"
+            className="relative w-full max-w-[453px]"
           >
             <div className="absolute -inset-8 -z-10 rounded-full bg-primary/20 blur-[70px]" />
             <div className="relative aspect-[1.14/1] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#10171b]/90 p-4 shadow-[0_30px_70px_rgba(0,0,0,0.36)] backdrop-blur-xl">
@@ -157,7 +157,7 @@ export const Hero = () => {
               </div>
             </div>
 
-            <div className="absolute -bottom-6 -left-2 flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#121a1f]/95 p-2 pr-3.5 shadow-xl backdrop-blur-xl sm:-left-6">
+            <div className="absolute -bottom-6 left-3 flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#121a1f]/95 p-2 pr-3.5 shadow-xl backdrop-blur-xl">
               <img src="/assets/Yash-Hero-Image.jpg" alt="Yash Kumar Rahadve" className="size-10 rounded-lg object-cover object-top" />
               <div><p className="text-xs font-semibold text-foreground sm:text-sm">Yash Kumar Rahadve</p><p className="mt-0.5 text-[11px] text-muted-foreground">Building from Bhopal, India</p></div>
             </div>
