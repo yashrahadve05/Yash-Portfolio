@@ -1,0 +1,385 @@
+- generic [ref=f34e3]:
+  - banner [ref=f34e4]:
+    - navigation "Primary navigation" [ref=f34e5]:
+      - link "Yash home" [ref=f34e6] [cursor=pointer]:
+        - /url: /#home
+        - text: Yash.
+      - generic [ref=f34e7]:
+        - link "Home" [ref=f34e8] [cursor=pointer]:
+          - /url: /#home
+        - link "About" [ref=f34e9] [cursor=pointer]:
+          - /url: /#about
+        - link "Projects" [ref=f34e10] [cursor=pointer]:
+          - /url: /#projects
+        - link "Experience" [ref=f34e11] [cursor=pointer]:
+          - /url: /#experience
+      - generic [ref=f34e12]:
+        - button "Switch to light theme" [ref=f34e13] [cursor=pointer]
+        - link "Contact" [ref=f34e20] [cursor=pointer]:
+          - /url: /#contact
+  - link "Skip to content" [ref=f34e21] [cursor=pointer]:
+    - /url: "#main-content"
+  - main [ref=f34e22]:
+    - region "Hi, I’m Yash Kumar" [ref=f34e23]:
+      - generic [ref=f34e24]:
+        - generic [ref=f34e25]:
+          - heading "Hi, I’m Yash Kumar" [level=1] [ref=f34e26]:
+            - text: Hi, I’m Yash Kumar
+            - generic [aria-hidden] [ref=f34e27]: 👋
+          - paragraph [ref=f34e28]:
+            - generic [ref=f34e29]: Full Stack Developer, Generative AI Engineer, Agentic Developer
+            - generic [aria-hidden] [ref=f34e30]: Full Stack Developer
+          - paragraph [ref=f34e31]: Building useful web applications with AI.From thoughtful interfaces to reliable backend systems.
+          - generic [ref=f34e32]:
+            - link "Contact" [ref=f34e33] [cursor=pointer]:
+              - /url: "#contact"
+            - link "Resume" [ref=f34e36] [cursor=pointer]:
+              - /url: /assets/Yash_Kumar.Resume.pdf
+          - generic [ref=f34e39]:
+            - link "GitHub" [ref=f34e40] [cursor=pointer]:
+              - /url: https://github.com/yashrahadve05
+            - link "LinkedIn" [ref=f34e45] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/yashrahadve/
+            - link "X" [ref=f34e51] [cursor=pointer]:
+              - /url: https://x.com/Yashrahadve05
+              - generic [aria-hidden] [ref=f34e53]: X
+            - link "LeetCode" [ref=f34e54] [cursor=pointer]:
+              - /url: https://leetcode.com/u/yashkumar05/
+        - complementary "Full-stack and AI workflow illustration" [ref=f34e60]:
+          - paragraph [ref=f34e61]: Product thinking / Full-stack engineering
+          - generic [ref=f34e62]:
+            - generic [ref=f34e63]:
+              - strong [ref=f34e64]: ResumeCraft AI
+              - text: Resume assistance
+            - generic [ref=f34e65]:
+              - strong [ref=f34e66]: CodeMastery
+              - text: Coding practice
+          - generic [ref=f34e74]: FULL STACK × AI
+          - paragraph [ref=f34e87]: Interface → API → Data → AIAn illustration of the tools I work with.
+      - generic [ref=f34e88]:
+        - paragraph [ref=f34e89]: Core technologies & frameworks
+        - list [ref=f34e90]:
+          - listitem [ref=f34e91]: React
+          - listitem [ref=f34e92]: Node.js
+          - listitem [ref=f34e93]: TypeScript
+          - listitem [ref=f34e94]: PostgreSQL
+          - listitem [ref=f34e95]: LangChain
+          - listitem [ref=f34e96]: Gemini
+          - listitem [ref=f34e97]: Docker
+    - generic [ref=f34e98]:
+      - generic [ref=f34e99]:
+        - paragraph [ref=f34e100]: Selected work
+        - heading "Featured Products." [level=2] [ref=f34e101]
+        - paragraph [ref=f34e102]: Full-stack applications and AI tools, built around real problems.
+      - generic [ref=f34e103]:
+        - article [ref=f34e104]:
+          - generic [ref=f34e105]:
+            - paragraph [ref=f34e106]: Full Stack AI SaaS
+            - heading "ResumeCraft AI" [level=3] [ref=f34e107]
+            - paragraph [ref=f34e108]: An AI-assisted resume builder that helps people create, edit and download professional, ATS-friendly resumes.
+            - list [ref=f34e109]:
+              - listitem [ref=f34e110]: — Guided editing and professional resume templates
+              - listitem [ref=f34e111]: — AI suggestions powered by Gemini and LangChain
+              - listitem [ref=f34e112]: — Account management with Clerk and MongoDB
+            - button "Learn more" [ref=f34e114] [cursor=pointer]
+          - button "Explore ResumeCraft AI" [ref=f34e117] [cursor=pointer]:
+            - img "ResumeCraft AI application preview" [ref=f34e118]
+        - article [ref=f34e119]:
+          - generic [ref=f34e120]:
+            - paragraph [ref=f34e121]: Full Stack AI SaaS
+            - heading "CodeMastery" [level=3] [ref=f34e122]
+            - paragraph [ref=f34e123]: An AI-powered coding practice platform with challenges, personalized hints and progress tracking.
+            - list [ref=f34e124]:
+              - listitem [ref=f34e125]: — AI-powered feedback and hints
+              - listitem [ref=f34e126]: — Role-based access and custom authentication
+              - listitem [ref=f34e127]: — PostgreSQL-backed learning progress
+            - generic [ref=f34e128]:
+              - button "Learn more" [ref=f34e129] [cursor=pointer]
+              - link "Visit website" [ref=f34e132] [cursor=pointer]:
+                - /url: https://code-mastery-opal.vercel.app/
+          - button "Explore CodeMastery" [ref=f34e136] [cursor=pointer]:
+            - img "CodeMastery application preview" [ref=f34e137]
+      - link "View all projects" [ref=f34e139] [cursor=pointer]:
+        - /url: /projects
+    - region "Technical Capabilities." [ref=f34e143]:
+      - generic [ref=f34e144]:
+        - paragraph [ref=f34e145]: Expertise & competence
+        - heading "Technical Capabilities." [level=2] [ref=f34e146]
+        - paragraph [ref=f34e147]: Building across interfaces, backend systems, and applied AI.
+      - generic [ref=f34e148]:
+        - article [ref=f34e149]:
+          - heading "Full-Stack Development" [level=3] [ref=f34e154]
+          - paragraph [ref=f34e155]: Connected applications, from responsive UI to persistent data.
+          - list [ref=f34e156]:
+            - listitem [ref=f34e157]: React · TypeScript
+            - listitem [ref=f34e158]: Node.js · Express
+            - listitem [ref=f34e159]: MongoDB · PostgreSQL
+        - article [ref=f34e160]:
+          - heading "Generative AI" [level=3] [ref=f34e164]
+          - paragraph [ref=f34e165]: Language models and workflows that support practical tasks.
+          - list [ref=f34e166]:
+            - listitem [ref=f34e167]: LangChain · CrewAI
+            - listitem [ref=f34e168]: OpenAI API · Gemini
+            - listitem [ref=f34e169]: RAG pipelines
+        - article [ref=f34e170]:
+          - heading "Core Engineering" [level=3] [ref=f34e175]
+          - paragraph [ref=f34e176]: A foundation in programming, APIs, and problem solving.
+          - list [ref=f34e177]:
+            - listitem [ref=f34e178]: JavaScript · Python · C++
+            - listitem [ref=f34e179]: REST APIs · Webhooks
+            - listitem [ref=f34e180]: Dynamic routing
+        - article [ref=f34e181]:
+          - heading "Tools & Infrastructure" [level=3] [ref=f34e184]
+          - paragraph [ref=f34e185]: A practical toolkit for developing and shipping software.
+          - list [ref=f34e186]:
+            - listitem [ref=f34e187]: Git / GitHub · Linux
+            - listitem [ref=f34e188]: Docker
+            - listitem [ref=f34e189]: Tailwind CSS · Material UI
+    - region "Code & Profile Statistics." [ref=f34e190]:
+      - generic [ref=f34e191]:
+        - paragraph [ref=f34e192]: Developer metrics
+        - heading "Code & Profile Statistics." [level=2] [ref=f34e193]
+        - generic [ref=f34e194]: Public profile data
+      - generic [ref=f34e195]:
+        - article [ref=f34e196]:
+          - generic [ref=f34e197]:
+            - generic [ref=f34e202]:
+              - heading "GitHub" [level=3] [ref=f34e203]
+              - link "@yashrahadve05" [ref=f34e204] [cursor=pointer]:
+                - /url: https://github.com/yashrahadve05
+            - generic [ref=f34e205]: Loading
+          - status [ref=f34e206]: Loading profile…
+          - generic [ref=f34e207]:
+            - generic [ref=f34e208]:
+              - paragraph [ref=f34e209]: Repositories
+              - strong [ref=f34e210]: —
+            - generic [ref=f34e211]:
+              - paragraph [ref=f34e212]: Followers
+              - strong [ref=f34e213]: —
+          - generic [ref=f34e214]:
+            - paragraph [ref=f34e215]: Contribution activity
+            - button "Reload GitHub contributions" [ref=f34e216] [cursor=pointer]
+          - article [ref=f34e223]
+        - article [ref=f34e646]:
+          - generic [ref=f34e647]:
+            - generic [ref=f34e653]:
+              - heading "LeetCode" [level=3] [ref=f34e654]
+              - link "@yashkumar05" [ref=f34e655] [cursor=pointer]:
+                - /url: https://leetcode.com/u/yashkumar05/
+            - generic [ref=f34e656]: Loading
+          - status [ref=f34e657]: Loading profile…
+          - generic [ref=f34e658]:
+            - generic [ref=f34e659]:
+              - strong [ref=f34e660]: —
+              - generic [ref=f34e661]: Solved
+            - paragraph [ref=f34e662]: Practice across difficulty tiers.Public problem-solving profile
+          - generic [ref=f34e663]:
+            - generic [ref=f34e665]:
+              - strong [ref=f34e666]: Easy
+              - generic [ref=f34e667]: — solved
+            - generic [ref=f34e670]:
+              - strong [ref=f34e671]: Medium
+              - generic [ref=f34e672]: — solved
+            - generic [ref=f34e675]:
+              - strong [ref=f34e676]: Hard
+              - generic [ref=f34e677]: — solved
+          - generic [ref=f34e679]:
+            - generic [ref=f34e680]:
+              - strong [ref=f34e681]: —
+              - paragraph [ref=f34e682]: Total solved
+            - link "View profile ↗" [ref=f34e683] [cursor=pointer]:
+              - /url: https://leetcode.com/u/yashkumar05/
+    - generic [ref=f34e684]:
+      - generic [ref=f34e685]:
+        - paragraph [ref=f34e686]: About me
+        - heading "Engineering intelligence," [level=2] [ref=f34e687]
+        - paragraph [ref=f34e688]: systematizing chaos.
+      - generic [ref=f34e689]:
+        - generic [ref=f34e690]:
+          - paragraph [ref=f34e691]:
+            - text: Hey, I'm
+            - strong [ref=f34e692]: Yash Kumar Rahadve
+            - text: ", a Computer Science student and"
+            - strong [ref=f34e693]: Full-Stack Developer
+            - text: focused on building scalable, end-to-end applications with clean architecture and real-world usability. I work across modern frontend technologies, backend systems, APIs, databases, and cloud-ready infrastructure to build production-oriented products.
+          - paragraph [ref=f34e694]:
+            - text: I'm interested in working with software engineering and
+            - strong [ref=f34e695]: Generative AI
+            - text: ", AI workflows, and emerging Agentic AI systems. I'm interested in building intelligent applications that can automate, assist, and improve user experiences through AI-driven capabilities."
+          - paragraph [ref=f34e696]:
+            - text: I'm focused on strengthening my expertise in full-stack engineering and
+            - strong [ref=f34e697]: AI-Powered Product Development
+            - text: while preparing for opportunities in software engineering and applied AI roles.
+          - heading "Education" [level=3] [ref=f34e698]
+          - article [ref=f34e702]:
+            - generic [ref=f34e703]:
+              - heading "Bachelor of Technology in Computer Science" [level=4] [ref=f34e704]
+              - generic [ref=f34e705]: 2023 - 2027
+            - paragraph [ref=f34e706]: Bansal Group of Institutes (RGPV)
+            - generic [ref=f34e707]: "Relevant Coursework: Software Engineering, OS, OOPs, Data Structures & Algorithms."
+        - generic [ref=f34e708]:
+          - heading "Core skills" [level=3] [ref=f34e709]
+          - generic [ref=f34e710]:
+            - heading "Languages" [level=4] [ref=f34e711]
+            - list "Technologies" [ref=f34e716]:
+              - listitem [ref=f34e717]: Javascript
+              - listitem [ref=f34e718]: Python
+              - listitem [ref=f34e719]: C++
+          - generic [ref=f34e720]:
+            - heading "Development" [level=4] [ref=f34e721]
+            - list "Technologies" [ref=f34e726]:
+              - listitem [ref=f34e727]: ReactJS
+              - listitem [ref=f34e728]: Node.js
+              - listitem [ref=f34e729]: Express
+              - listitem [ref=f34e730]: MongoDB
+              - listitem [ref=f34e731]: PostgreSQL
+              - listitem [ref=f34e732]: REST APIs
+              - listitem [ref=f34e733]: Webhooks
+              - listitem [ref=f34e734]: Dynamic Routing
+              - listitem [ref=f34e735]: Tailwind CSS
+              - listitem [ref=f34e736]: Material UI
+              - listitem [ref=f34e737]: TypeScript
+          - generic [ref=f34e738]:
+            - heading "Generative AI" [level=4] [ref=f34e739]
+            - list "Technologies" [ref=f34e743]:
+              - listitem [ref=f34e744]: LangChain
+              - listitem [ref=f34e745]: CrewAI
+              - listitem [ref=f34e746]: OpenAI API
+              - listitem [ref=f34e747]: Gemini API/SDK
+              - listitem [ref=f34e748]: RAG Pipelines
+          - generic [ref=f34e749]:
+            - heading "Tools & infra" [level=4] [ref=f34e750]
+            - list "Technologies" [ref=f34e753]:
+              - listitem [ref=f34e754]: Git/GitHub
+              - listitem [ref=f34e755]: Linux
+              - listitem [ref=f34e756]: REST API
+              - listitem [ref=f34e757]: Docker
+              - listitem [ref=f34e758]: Gemini API/SDK
+              - listitem [ref=f34e759]: Prompt Engineering
+          - heading "Professional certifications" [level=3] [ref=f34e760]
+          - generic [ref=f34e764]:
+            - article [ref=f34e765]:
+              - heading "Generative AI with LLMs" [level=4] [ref=f34e766]
+              - paragraph [ref=f34e767]: Infosys Springboard
+              - generic [ref=f34e768]: April 2026 — May 2026
+            - article [ref=f34e769]:
+              - heading "OCI Generative AI Professional" [level=4] [ref=f34e770]
+              - paragraph [ref=f34e771]: Oracle Cloud Infrastructure
+              - generic [ref=f34e772]: Sep 2025
+    - generic [ref=f34e773]:
+      - generic [ref=f34e774]:
+        - paragraph [ref=f34e775]: Professional journey
+        - heading "Engineering Journey." [level=2] [ref=f34e776]
+      - generic [ref=f34e777]:
+        - article [ref=f34e778]:
+          - generic [ref=f34e779]:
+            - heading "Full Stack Developer Intern" [level=3] [ref=f34e780]
+            - paragraph [ref=f34e781]: Edunet Foundation (EY GDS & AICTE Collaboration) · Remote
+          - paragraph [ref=f34e782]: Jan 2025 - Feb 2025
+          - paragraph [ref=f34e783]: Completed industry-aligned internship under the Next Gen Employability Program, focused on building modern web applications using the MERN stack. Gained hands-on experience through mentorship, milestone-driven development, and real-world project implementation, culminating in a final project presentation before industry experts.
+        - article [ref=f34e784]:
+          - generic [ref=f34e785]:
+            - heading "Freelance Full Stack Developer" [level=3] [ref=f34e786]
+            - paragraph [ref=f34e787]: Self-Employed · Remote
+          - paragraph [ref=f34e788]: 2024 - Present
+          - paragraph [ref=f34e789]: Building full-stack web applications for clients across various domains, including e-commerce, content management, and productivity tools. Focused on delivering end-to-end solutions from frontend design to backend development and deployment.
+    - generic [ref=f34e790]:
+      - generic [ref=f34e791]:
+        - paragraph [ref=f34e792]: Get in touch
+        - heading "Let’s build something great." [level=2] [ref=f34e793]
+      - generic [ref=f34e794]:
+        - form "Let’s build something great." [ref=f34e795]:
+          - generic [ref=f34e796]:
+            - generic [ref=f34e797]: Name *
+            - textbox "Name" [ref=f34e798]:
+              - /placeholder: Your name
+          - generic [ref=f34e799]:
+            - generic [ref=f34e800]: Email *
+            - textbox "Email" [ref=f34e801]:
+              - /placeholder: you@example.com
+          - generic [ref=f34e802]:
+            - generic [ref=f34e803]: Message *
+            - textbox "Message" [ref=f34e804]:
+              - /placeholder: Tell me about your project or opportunity…
+          - button "Send message" [ref=f34e805] [cursor=pointer]
+        - complementary [ref=f34e808]:
+          - paragraph [ref=f34e809]: Contact
+          - link "yashrahadve05@gmail.com" [ref=f34e810] [cursor=pointer]:
+            - /url: mailto:yashrahadve05@gmail.com
+          - link "+91 6263955253" [ref=f34e814] [cursor=pointer]:
+            - /url: tel:+916263955253
+          - paragraph [ref=f34e817]: Bhopal, India
+          - paragraph [ref=f34e821]: Available for
+          - list [ref=f34e822]:
+            - listitem [ref=f34e823]: Full-Stack Development
+            - listitem [ref=f34e824]: Software Engineering
+            - listitem [ref=f34e825]: AI Product Collaboration
+          - generic [ref=f34e826]:
+            - link "GitHub" [ref=f34e827] [cursor=pointer]:
+              - /url: https://github.com/yashrahadve05
+            - link "LinkedIn" [ref=f34e832] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/yashrahadve/
+            - link "X" [ref=f34e838] [cursor=pointer]:
+              - /url: https://x.com/Yashrahadve05
+              - generic [aria-hidden] [ref=f34e840]: X
+            - link "LeetCode" [ref=f34e841] [cursor=pointer]:
+              - /url: https://leetcode.com/u/yashkumar05/
+            - link "Email" [ref=f34e847] [cursor=pointer]:
+              - /url: mailto:yashrahadve05@gmail.com
+  - contentinfo [ref=f34e852]:
+    - generic [ref=f34e853]:
+      - paragraph [ref=f34e854]: Yash Kumar Rahadve · Full-stack developer
+      - heading "Let’s build something useful." [level=2] [ref=f34e855]: Let’s buildsomething useful.
+      - link "yashrahadve05@gmail.com" [ref=f34e856] [cursor=pointer]:
+        - /url: mailto:yashrahadve05@gmail.com
+      - paragraph [ref=f34e860]: Bhopal, India
+    - generic [ref=f34e861]:
+      - generic [ref=f34e862]:
+        - paragraph [ref=f34e863]: Selected work
+        - link "ResumeCraft AI AI-powered résumé builder" [ref=f34e864] [cursor=pointer]:
+          - /url: /projects?project=1
+          - generic [ref=f34e865]:
+            - strong [ref=f34e866]: ResumeCraft AI
+            - generic [ref=f34e867]: AI-powered résumé builder
+        - link "CodeMastery AI-powered coding practice" [ref=f34e871] [cursor=pointer]:
+          - /url: /projects?project=2
+          - generic [ref=f34e872]:
+            - strong [ref=f34e873]: CodeMastery
+            - generic [ref=f34e874]: AI-powered coding practice
+        - link "Stocks Insights Stock market analysis" [ref=f34e878] [cursor=pointer]:
+          - /url: /projects?project=3
+          - generic [ref=f34e879]:
+            - strong [ref=f34e880]: Stocks Insights
+            - generic [ref=f34e881]: Stock market analysis
+      - generic [ref=f34e885]:
+        - paragraph [ref=f34e886]: Navigate
+        - navigation "Footer navigation" [ref=f34e887]:
+          - link "Home" [ref=f34e888] [cursor=pointer]:
+            - /url: /#home
+          - link "Projects" [ref=f34e889] [cursor=pointer]:
+            - /url: /projects
+          - link "About" [ref=f34e890] [cursor=pointer]:
+            - /url: /#about
+          - link "Experience" [ref=f34e891] [cursor=pointer]:
+            - /url: /#experience
+          - link "Contact" [ref=f34e892] [cursor=pointer]:
+            - /url: /#contact
+      - generic [ref=f34e893]:
+        - paragraph [ref=f34e894]: Follow
+        - generic [ref=f34e895]:
+          - link "GitHub" [ref=f34e896] [cursor=pointer]:
+            - /url: https://github.com/yashrahadve05
+          - link "LinkedIn" [ref=f34e902] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/yashrahadve/
+          - link "X" [ref=f34e909] [cursor=pointer]:
+            - /url: https://x.com/Yashrahadve05
+            - generic [aria-hidden] [ref=f34e911]: X
+          - link "LeetCode" [ref=f34e913] [cursor=pointer]:
+            - /url: https://leetcode.com/u/yashkumar05/
+          - link "Email" [ref=f34e920] [cursor=pointer]:
+            - /url: mailto:yashrahadve05@gmail.com
+    - generic [ref=f34e926]:
+      - link "Yash." [ref=f34e927] [cursor=pointer]:
+        - /url: /#home
+      - paragraph [ref=f34e928]: Designed & engineered by Yash Kumar Rahadve · 2026
+      - paragraph [ref=f34e929]: All rights reserved
