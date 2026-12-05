@@ -22,8 +22,13 @@ function useProfile(url) {
         if (data.errors || data.error) throw new Error("Profile unavailable");
         const counts = url.includes("api.github.com")
           ? [data.public_repos, data.followers]
-          : [data.solvedProblem, data.easySolved, data.mediumSolved, data.hardSolved];
-        if (!counts.every(value => Number.isFinite(value) && value >= 0)) {
+          : [
+              data.solvedProblem,
+              data.easySolved,
+              data.mediumSolved,
+              data.hardSolved,
+            ];
+        if (!counts.every((value) => Number.isFinite(value) && value >= 0)) {
           throw new Error("Profile unavailable");
         }
         if (active) setState({ status: "success", data });
@@ -66,6 +71,7 @@ export function ProfileMetrics() {
   const validSolved = leetcode.status === "success" && Number.isFinite(solved);
   return (
     <section
+      id="metrics"
       className="section wrap metrics-section"
       aria-labelledby="metrics-title"
     >
@@ -82,16 +88,15 @@ export function ProfileMetrics() {
             <div className="profile-icon">
               <Github size={23} />
             </div>
-            <div>
+            <a
+              className="profile-identity"
+              href={portfolioData.personalInfo.socials.github}
+              target="_blank"
+              rel="noreferrer"
+            >
               <h3>GitHub</h3>
-              <a
-                href={portfolioData.personalInfo.socials.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                @yashrahadve05
-              </a>
-            </div>
+              <span>@yashrahadve05</span>
+            </a>
             <span className="profile-status">
               {github.status === "success"
                 ? "Updated"
@@ -142,16 +147,15 @@ export function ProfileMetrics() {
             <div className="profile-icon amber">
               <Code2 size={23} />
             </div>
-            <div>
+            <a
+              className="profile-identity"
+              href={portfolioData.personalInfo.socials.leetcode}
+              target="_blank"
+              rel="noreferrer"
+            >
               <h3>LeetCode</h3>
-              <a
-                href={portfolioData.personalInfo.socials.leetcode}
-                target="_blank"
-                rel="noreferrer"
-              >
-                @yashkumar05
-              </a>
-            </div>
+              <span>@yashkumar05</span>
+            </a>
             <span className="profile-status">
               {validSolved
                 ? "Updated"
